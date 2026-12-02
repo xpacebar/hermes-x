@@ -1,0 +1,14 @@
+HERMES X
+Copyright 2026 Xpacebar (https://github.com/xpacebar)
+
+HERMES X is derived from and builds upon the open-source Hermes Agent project
+originally developed by Nous Research (Copyright 2025 Nous Research).
+
+HERMES X adds:
+- Dynamic 4-tier provider failover (OpenRouter, NVIDIA NIM, Google Gemini, Alibaba DashScope).
+- Dynamic model registry and policy resolution engine.
+- CostGuard financial governance and task budget protection.
+- Secure Telegram interaction gateway with command allowlisting.
+- Multi-department organizational execution templates.
+- Production deployment and containerized runtime configurations.
+

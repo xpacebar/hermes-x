@@ -1,0 +1,28 @@
+services:
+  hermes:
+    # No exposed ports on host in production; gateway operates via outbound Telegram polling
+    volumes:
+      - ./config:/app/config
+      - ./scripts:/app/scripts
+      - ./skills:/app/skills
+      - ./examples:/app/examples
+      - ./hermes_home:/app/hermes_home
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 3072M
+        reservations:
+          cpus: "0.5"
+          memory: 1024M
+    logging:
+      driver: "local"
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+networks:
+  default:
+    name: hermes-x-edge
+    external: true
+

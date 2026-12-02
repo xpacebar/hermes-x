@@ -1,0 +1,15 @@
+services:
+  hermes:
+    ports:
+      # Published strictly to host loopback for local API probing in development
+      - "127.0.0.1:8642:8642"
+    volumes:
+      # Direct source and workspace mounts for local development
+      - ./hermes_x:/app/hermes_x
+      - ./config:/app/config
+      - ./scripts:/app/scripts
+      - ./skills:/app/skills
+      - ./examples:/app/examples
+      - ./hermes_home:/app/hermes_home
+    command: ["gateway"]
+

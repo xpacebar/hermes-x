@@ -1,0 +1,159 @@
+version: 5
+policy_mode: policy-based
+last_updated_at: '2026-11-06T18:00:00Z'
+updated_by: four_provider_runtime_integration
+defaults:
+  company_primary: nvidia/nemotron-3-ultra-550b-a55b:free
+  company_fallback: nvidia/nemotron-3.5-super-vl:free
+  max_turn_cost_usd: 2.5
+cost_controls:
+  hard_monthly_ceiling_usd: 150.0
+  warning_threshold_usd: 100.0
+  department_monthly_limits:
+    orchestrator: 35.0
+    digital_agency: 50.0
+    content_studio: 40.0
+    dropshipping: 25.0
+    coding_and_qa: 30.0
+    research: 20.0
+    lightweight_tasks: 10.0
+  per_task_hard_ceiling_usd: 2.5
+  action_on_breach: pause_and_alert_owner
+departments:
+  orchestrator:
+    primary_model: nvidia/nemotron-3-ultra-550b-a55b:free
+    fallback_models:
+    - nvidia/nemotron-3.5-super-vl:free
+    - recursive/flint-v1.0:free
+    # Cross-provider fallbacks — independent quotas
+    - nvidia-direct:nvidia/nemotron-3-ultra-550b-a55b
+    - google-direct:gemini-3.5-flash-lite
+    - alibaba-direct:qwen-flash
+    - google-direct:gemini-2.0-flash-lite
+    - alibaba-direct:qwen-plus
+    - openrouter/free
+    reasoning_effort: medium
+    timeout_seconds: 120
+
+  digital_agency:
+    primary_model: recursive/flint-v1.0:free
+    fallback_models:
+    - nvidia/nemotron-3.5-super-vl:free
+    - nvidia/nemotron-3-ultra-550b-a55b:free
+    # Cross-provider fallbacks — independent quotas
+    - nvidia-direct:nvidia/nemotron-3-ultra-550b-a55b
+    - google-direct:gemini-3.5-flash-lite
+    - alibaba-direct:qwen-flash
+    - google-direct:gemini-2.0-flash-lite
+    - alibaba-direct:qwen-plus
+    - openrouter/free
+    skills:
+      demo_qa:
+        model: cohere/north-mini-code:free
+        reasoning_effort: medium
+      prospect_research:
+        model: nvidia/nemotron-3-ultra-550b-a55b:free
+      website_proposal:
+        model: poolside/laguna-s-2.1:free
+      lead_qualification:
+        model: recursive/flint-v1.0:free
+      sales_pitch:
+        model: recursive/flint-v1.0:free
+
+  sales_lead_generation:
+    primary_model: recursive/flint-v1.0:free
+    fallback_models:
+    - nvidia/nemotron-3-ultra-550b-a55b:free
+    - nvidia-direct:nvidia/nemotron-3-ultra-550b-a55b
+    - google-direct:gemini-3.5-flash-lite
+    - alibaba-direct:qwen-flash
+    - openrouter/free
+
+  dropshipping:
+    primary_model: nvidia/nemotron-3.5-super-vl:free
+    fallback_models:
+    - recursive/flint-v1.0:free
+    - nvidia/nemotron-3-ultra-550b-a55b:free
+    # Cross-provider fallbacks — independent quotas
+    - nvidia-direct:nvidia/nemotron-3.5-super-vl-120b-a12b
+    - google-direct:gemini-3.5-flash-lite
+    - alibaba-direct:qwen-flash
+    - google-direct:gemini-2.0-flash-lite
+    - alibaba-direct:qwen-plus
+    - openrouter/free
+    skills:
+      pricing_analysis:
+        model: recursive/flint-v1.0:free
+      competitor_analysis:
+        model: nvidia/nemotron-3-ultra-550b-a55b:free
+      product_listing:
+        model: recursive/flint-v1.0:free
+      product_research:
+        model: nvidia/nemotron-3.5-super-vl:free
+      supplier_research:
+        model: nvidia/nemotron-3.5-super-vl:free
+
+  content_studio:
+    primary_model: nvidia/nemotron-3.5-super-vl:free
+    fallback_models:
+    - nvidia/nemotron-3-ultra-550b-a55b:free
+    - recursive/flint-v1.0:free
+    # Cross-provider fallbacks — independent quotas (supports vision)
+    - nvidia-direct:nvidia/nemotron-3.5-super-vl-120b-a12b
+    - google-direct:gemini-3.5-flash-lite
+    - alibaba-direct:qwen-flash
+    - google-direct:gemini-2.0-flash-lite
+    - alibaba-direct:qwen-plus
+    - openrouter/free
+    skills:
+      script_writing:
+        model: nvidia/nemotron-3-ultra-550b-a55b:free
+      fact_checking:
+        model: nvidia/nemotron-3-ultra-550b-a55b:free
+      metadata_generation:
+        model: recursive/flint-v1.0:free
+      topic_research:
+        model: recursive/flint-v1.0:free
+
+  quality_assurance:
+    primary_model: cohere/north-mini-code:free
+    fallback_models:
+    - poolside/laguna-s-2.1:free
+    - nvidia/nemotron-3-ultra-550b-a55b:free
+    # Cross-provider fallbacks — coding & QA specialists
+    - nvidia-direct:mistralai/codestral-22b-instruct-v0.1
+    - google-direct:gemini-3.5-flash-lite
+    - alibaba-direct:qwen-flash
+    - google-direct:gemini-2.0-flash-lite
+    - alibaba-direct:qwen-plus
+    - openrouter/free
+    reasoning_effort: high
+
+  coding_and_qa:
+    primary_model: cohere/north-mini-code:free
+    fallback_models:
+    - nvidia-direct:mistralai/codestral-22b-instruct-v0.1
+    - nvidia/nemotron-3-ultra-550b-a55b:free
+    - google-direct:gemini-3.5-flash-lite
+    - alibaba-direct:qwen-flash
+    - openrouter/free
+    reasoning_effort: high
+
+  research:
+    primary_model: nvidia/nemotron-3-ultra-550b-a55b:free
+    fallback_models:
+    - recursive/flint-v1.0:free
+    - nvidia-direct:nvidia/nemotron-3-ultra-550b-a55b
+    - google-direct:gemini-3.5-flash-lite
+    - alibaba-direct:qwen-flash
+    - openrouter/free
+    reasoning_effort: medium
+
+  lightweight_tasks:
+    primary_model: recursive/flint-v1.0:free
+    fallback_models:
+    - google-direct:gemini-3.5-flash-lite
+    - alibaba-direct:qwen-flash
+    - nvidia-direct:nvidia/nemotron-3-ultra-550b-a55b
+    - openrouter/free
+    reasoning_effort: low

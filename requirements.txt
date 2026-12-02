@@ -1,0 +1,31 @@
+# Core Hermes Agent Base
+hermes-agent>=0.19.0,<0.20.0
+
+# HTTP & Asynchronous Networking
+aiohttp>=3.11.0
+httpx>=0.28.0
+requests>=2.32.0
+urllib3>=2.2.0
+
+# Data Validation & Parsing
+pydantic>=2.10.0
+PyYAML>=6.0.2
+python-dotenv>=1.0.1
+
+# LLM & AI SDKs
+openai>=1.50.0
+anthropic>=0.40.0
+
+# Telegram & Gateway
+python-telegram-bot>=21.0
+fastapi>=0.115.0
+uvicorn>=0.30.0
+
+# Browser Automation & CLI
+playwright>=1.49.0
+rich>=13.9.0
+click>=8.1.7
+
+# Testing
+pytest>=8.0.0
+

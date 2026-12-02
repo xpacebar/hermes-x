@@ -1,0 +1,121 @@
+# HERMES X — Production Configuration Template
+# For documentation and custom setups, see README.md
+
+model:
+  default: nvidia/nemotron-3-ultra-550b-a55b:free
+  provider: openrouter
+  base_url: https://openrouter.ai/api/v1
+  api_mode: chat_completions
+  max_tokens: 4096
+
+provider_routing:
+  order:
+    - Anthropic
+    - Together
+    - Fireworks
+    - DeepInfra
+  sort: throughput
+  data_collection: deny
+
+# Direct provider integrations — independent API quotas, free-tier verified
+# Used as fallback when OpenRouter shared quota is exhausted.
+# Credentials are read from environment variables; missing variables disable the route gracefully.
+custom_providers:
+  - name: nvidia-direct
+    provider_key: nvidia
+    base_url: https://integrate.api.nvidia.com/v1
+    key_env: NVIDIA_API_KEY
+    default_model: nvidia/nemotron-3-ultra-550b-a55b
+  - name: google-direct
+    provider_key: gemini
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    key_env: GOOGLE_API_KEY
+    default_model: gemini-3.5-flash-lite
+  - name: alibaba-direct
+    provider_key: alibaba
+    base_url: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+    key_env: DASHSCOPE_API_KEY
+    default_model: qwen-flash
+
+# Four-tier fallback chain:
+#   Tier 1 — OpenRouter free models (shared quota)
+#   Tier 2 — NVIDIA Direct (independent quota, nvidia/nemotron-3-ultra-550b-a55b)
+#   Tier 3 — Google Direct (independent quota, gemini-3.5-flash-lite)
+#   Tier 4 — Alibaba Direct (independent quota, qwen-flash)
+fallback_providers:
+  - provider: openrouter
+    model: nvidia/nemotron-3.5-super-vl:free
+  - provider: openrouter
+    model: recursive/flint-v1.0:free
+  - provider: openrouter
+    model: cohere/north-mini-code:free
+  - provider: openrouter
+    model: openrouter/free
+  - provider: nvidia-direct
+    model: nvidia/nemotron-3-ultra-550b-a55b
+    independent_quota: true
+  - provider: google-direct
+    model: gemini-3.5-flash-lite
+    independent_quota: true
+  - provider: alibaba-direct
+    model: qwen-flash
+    independent_quota: true
+
+auxiliary:
+  compression:
+    provider: openrouter
+    model: recursive/flint-v1.0:free
+  vision:
+    provider: openrouter
+    model: nvidia/nemotron-3.5-super-vl:free
+
+provider_health:
+  enabled: true
+  persist_state: true
+  state_max_age_hours: 12
+  cooldowns:
+    billing: 3600          # 1 hour — quota exhausted
+    rate_limit: 60         # 1 min  — transient 429
+    model_not_found: 900   # 15 min — invalid model slug
+    auth: 300              # 5 min  — may recover with credential refresh
+
+toolsets:
+  enabled:
+    - web
+    - search
+    - browser
+    - terminal
+    - file
+    - skills
+    - memory
+    - todo
+    - delegation
+    - coding
+    - cronjob
+    - kanban
+    - hermes-telegram
+    - hermes-gateway
+    - model_governance
+
+agent:
+  max_turns: 35
+  name: HERMES X Orchestrator
+  temperature: 0.2
+
+security:
+  redact_secrets: true
+  require_confirmation_for_dangerous_tools: true
+
+gateway:
+  api_server:
+    enabled: true
+    host: 127.0.0.1
+    port: 8642
+  telegram:
+    enabled: true
+    bot_token: ${TELEGRAM_BOT_TOKEN}
+    allowlist:
+      - "${TELEGRAM_OWNER_ID}"
+
+version: 1.0.0
+

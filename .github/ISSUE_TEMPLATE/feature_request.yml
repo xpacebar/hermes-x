@@ -1,0 +1,22 @@
+name: Feature Request
+description: Propose a new feature or provider integration for HERMES X
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: We welcome proposals for new provider backends, router algorithms, and tools.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: Is your feature request related to a problem or limitation?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe the solution or new capability you would like to see.
+    validations:
+      required: true
+

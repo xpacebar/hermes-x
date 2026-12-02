@@ -1,0 +1,59 @@
+version: 1
+policy_mode: policy-based
+last_updated_at: '2026-11-12T00:00:00Z'
+updated_by: hermes_x_init
+defaults:
+  company_primary: nvidia/nemotron-3-ultra-550b-a55b:free
+  company_fallback: nvidia/nemotron-3.5-super-vl:free
+  max_turn_cost_usd: 2.5
+cost_controls:
+  hard_monthly_ceiling_usd: 150.0
+  warning_threshold_usd: 100.0
+  department_monthly_limits:
+    orchestrator: 35.0
+    general: 40.0
+    coding: 35.0
+    research: 25.0
+    qa: 15.0
+  per_task_hard_ceiling_usd: 2.5
+  action_on_breach: pause_and_alert_owner
+departments:
+  orchestrator:
+    primary_model: nvidia/nemotron-3-ultra-550b-a55b:free
+    fallback_models:
+      - nvidia/nemotron-3.5-super-vl:free
+      - recursive/flint-v1.0:free
+      - nvidia-direct:nvidia/nemotron-3-ultra-550b-a55b
+      - google-direct:gemini-3.5-flash-lite
+      - alibaba-direct:qwen-flash
+      - openrouter/free
+    reasoning_effort: medium
+    timeout_seconds: 120
+
+  general:
+    primary_model: recursive/flint-v1.0:free
+    fallback_models:
+      - nvidia/nemotron-3.5-super-vl:free
+      - nvidia-direct:nvidia/nemotron-3-ultra-550b-a55b
+      - google-direct:gemini-3.5-flash-lite
+      - alibaba-direct:qwen-flash
+      - openrouter/free
+
+  research:
+    primary_model: nvidia/nemotron-3.5-super-vl:free
+    fallback_models:
+      - recursive/flint-v1.0:free
+      - nvidia-direct:nvidia/nemotron-3.5-super-vl-120b-a12b
+      - google-direct:gemini-3.5-flash-lite
+      - alibaba-direct:qwen-flash
+      - openrouter/free
+
+  coding:
+    primary_model: cohere/north-mini-code:free
+    fallback_models:
+      - recursive/flint-v1.0:free
+      - nvidia-direct:mistralai/codestral-22b-instruct-v0.1
+      - google-direct:gemini-3.5-flash-lite
+      - alibaba-direct:qwen-flash
+      - openrouter/free
+
